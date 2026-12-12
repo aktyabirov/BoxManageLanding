@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Loader2, Send, X } from 'lucide-react'
 import { BOOK_DEMO_API } from '../config'
 import { prefersReducedMotion } from '../lib/motion'
+import { trackEvent } from '../lib/analytics'
 
 const initialForm = { name: '', phone: '', company: '', message: '' }
 const ENTER = 240
@@ -104,6 +105,8 @@ export function BookDemoModal({ open, origin, source, onClose }) {
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Request failed')
       setStatus('success')
+      /* A demo request is the site's conversion. Never the form's contents: only which button. */
+      trackEvent('Lead', { content_name: source || 'book-demo' })
       setTimeout(() => onClose(), 2200)
     } catch (err) {
       setStatus('error')

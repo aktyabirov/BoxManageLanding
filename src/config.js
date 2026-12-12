@@ -9,6 +9,10 @@ export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 /* Preview builds (VITE_PREVIEW=1) render without a server: no router history, no form endpoint. */
 export const IS_PREVIEW = import.meta.env.VITE_PREVIEW === '1'
 
+/* Meta Pixel (dataset) id: public, it is visible in every page. Empty turns the Pixel off.
+ * VITE_META_PIXEL_ID on Netlify overrides it. */
+export const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || ''
+
 export const DRIVER_APP_NAME = 'BTM Driver'
 export const DISPATCH_APP_NAME = 'BTM Dispatch'
 

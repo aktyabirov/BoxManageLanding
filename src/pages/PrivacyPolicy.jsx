@@ -12,7 +12,7 @@ function Section({ title, children }) {
 
 export function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="July 14, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 13, 2026">
       <Section title="Introduction">
         <p>
           {COMPANY_NAME} (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates the{' '}
@@ -68,6 +68,19 @@ export function PrivacyPolicy() {
         </p>
       </Section>
 
+      <Section title="Our website">
+        <p>
+          On {SITE_URL.replace('https://', '')} we use the Meta Pixel (Meta Platforms) to count
+          visits and measure our advertising. It sets cookies and receives the page address, the
+          referring page, your browser details, and your IP address, and it is told when a Book a
+          demo request is sent (which button was used, not what you typed). The details you enter
+          in the Book a demo form go only to our team. The Pixel does not run on the account
+          deletion page or in the mobile apps. Meta uses this data under its own privacy policy,
+          including to measure and show ads. You can block it with your browser&apos;s tracking
+          protection or an ad blocker without losing any function of the site.
+        </p>
+      </Section>
+
       <Section title="How we use your information">
         <ul className="list-disc space-y-2 pl-5">
           <li>Authenticate you and provide access to your driver account</li>
@@ -89,8 +102,9 @@ export function PrivacyPolicy() {
         </p>
         <p>
           <strong className="text-ink">Service providers.</strong> We use trusted vendors for
-          hosting, analytics, messaging, maps, and infrastructure. They may process data only to
-          perform services on our behalf under contractual safeguards.
+          hosting, analytics, messaging, maps, and infrastructure. Except for the Meta Pixel described
+          above, they may process data only to perform services on our behalf under contractual
+          safeguards.
         </p>
         <p>
           <strong className="text-ink">Legal requirements.</strong> We may disclose

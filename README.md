@@ -83,3 +83,9 @@ VITE_PREVIEW=1 npx vite build --base ./ --outDir dist-preview
 - Privacy Policy: https://boxtruckmanage.com/privacy (also `/privacy-policy`)
 - Terms & Conditions: https://boxtruckmanage.com/terms (also `/terms-and-conditions`)
 - Delete account: https://boxtruckmanage.com/deleteaccount (also `/delete-account`, `/account-deletion`)
+
+## Search and ads tracking
+
+- **Meta Pixel:** `META_PIXEL_ID` in `src/config.js` (or `VITE_META_PIXEL_ID` on Netlify, which wins). Empty turns it off. `src/lib/analytics.js` loads it; `src/components/RouteEffects.jsx` sends a PageView on each route change (not on the account deletion pages), and a sent Book a demo request is a `Lead` (with the button name, never the form contents). Meta's own automatic history PageViews are off (`fbq.disablePushState`), so nothing counts twice. The privacy policy's "Our website" section describes this: change them together.
+- **Search engines:** `public/robots.txt`, `public/sitemap.xml` (add new public pages there), the share image `public/og-image.png` (1200x630) and schema.org data in `index.html`. `RouteEffects.jsx` sets each page's canonical URL and title, so `/privacy`, `/book-demo` and the other aliases count as their main page.
+- **Google Search Console:** verified by a DNS TXT record at Squarespace, so no code is needed.
